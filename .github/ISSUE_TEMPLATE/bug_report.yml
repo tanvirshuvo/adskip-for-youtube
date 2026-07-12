@@ -1,0 +1,62 @@
+name: Bug report
+description: Report an ad slipping through, a broken selector, or other issue.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please fill in the details below so the issue can be reproduced.
+  - type: dropdown
+    id: ad-type
+    attributes:
+      label: What kind of issue is it?
+      options:
+        - Video ad slipped through
+        - Overlay / banner ad slipped through
+        - Feed / masthead / companion ad slipped through
+        - Anti-adblock popup not dismissed
+        - Real video was skipped/muted by mistake
+        - Extension error / crash
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the problem
+      description: What happened, and what did you expect instead?
+    validations:
+      required: true
+  - type: input
+    id: video-url
+    attributes:
+      label: Video URL (if applicable)
+      description: A link to a video that reproduces the issue.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: e.g. Chrome 127, Edge 127, Brave 1.68
+    validations:
+      required: true
+  - type: input
+    id: ext-version
+    attributes:
+      label: Extension version
+      description: From manifest.json ("version").
+      placeholder: e.g. 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: selector
+    attributes:
+      label: Offending selector / element (optional)
+      description: If you inspected the ad, paste the element's class or selector here.
+      render: text
+  - type: textarea
+    id: console
+    attributes:
+      label: Console / service-worker errors (optional)
+      description: Any errors from the extension card's "service worker" or the page console.
+      render: text

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AdSkip for YouTube — Settings</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        background: #f5f5f5;
+        color: #0f0f0f;
+        line-height: 1.5;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #181818;
+          color: #f1f1f1;
+        }
+        .card {
+          background: #212121 !important;
+        }
+      }
+      .wrap {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      header .logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 9px;
+        background: #c00;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-weight: 700;
+        font-size: 22px;
+      }
+      header h1 {
+        margin: 0;
+        font-size: 20px;
+      }
+      .card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 16px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      }
+      .card h2 {
+        margin: 0 0 4px;
+        font-size: 15px;
+      }
+      .card .desc {
+        font-size: 13px;
+        opacity: 0.7;
+        margin-bottom: 14px;
+      }
+      .setting-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      /* Toggle switch */
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 46px;
+        height: 26px;
+        flex: none;
+      }
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        inset: 0;
+        background: #ccc;
+        transition: 0.2s;
+        border-radius: 26px;
+      }
+      .slider::before {
+        content: "";
+        position: absolute;
+        height: 20px;
+        width: 20px;
+        left: 3px;
+        bottom: 3px;
+        background: #fff;
+        transition: 0.2s;
+        border-radius: 50%;
+      }
+      input:checked + .slider {
+        background: #c00;
+      }
+      input:checked + .slider::before {
+        transform: translateX(20px);
+      }
+      .stat {
+        font-size: 34px;
+        font-weight: 700;
+        color: #c00;
+      }
+      button.btn {
+        padding: 8px 14px;
+        border: 1px solid rgba(128, 128, 128, 0.4);
+        border-radius: 8px;
+        background: transparent;
+        color: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.btn:hover {
+        background: rgba(128, 128, 128, 0.12);
+      }
+      ul.allowlist {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      ul.allowlist li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-top: 1px solid rgba(128, 128, 128, 0.15);
+      }
+      ul.allowlist li:first-child {
+        border-top: none;
+      }
+      ul.allowlist .name {
+        font-weight: 600;
+      }
+      ul.allowlist .id {
+        font-size: 12px;
+        opacity: 0.6;
+      }
+      .remove {
+        color: #c00;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .empty {
+        font-size: 13px;
+        opacity: 0.6;
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="logo">▶</div>
+        <h1>AdSkip for YouTube — Settings</h1>
+      </header>
+
+      <div class="card">
+        <div class="setting-row">
+          <div>
+            <h2>Ad blocking</h2>
+            <div class="desc" style="margin: 0">Master on/off switch.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="enabled" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="setting-row">
+          <div>
+            <h2>Show wallpaper during ads</h2>
+            <div class="desc" style="margin: 0">
+              Cover the ad with a colorful gradient. Turn off for a plain dark
+              cover.
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="wallpaper" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Ads blocked</h2>
+        <div class="desc">Lifetime total across all your YouTube tabs.</div>
+        <div class="setting-row">
+          <div class="stat" id="count">0</div>
+          <button class="btn" id="reset-count">Reset counter</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Allowed channels</h2>
+        <div class="desc">
+          Ads are shown on these channels so you can support them. Add a channel
+          from the popup while watching one of its videos.
+        </div>
+        <ul class="allowlist" id="allowlist"></ul>
+      </div>
+    </div>
+
+    <script src="options.js"></script>
+  </body>
+</html>

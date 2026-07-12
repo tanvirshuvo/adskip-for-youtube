@@ -1,0 +1,19 @@
+# Chrome-generated ruleset index (rebuilt on load)
+_metadata/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.idea/
+.vscode/
+
+# Packaged builds
+*.zip
+*.crx
+*.pem
+
+# Logs
+*.log

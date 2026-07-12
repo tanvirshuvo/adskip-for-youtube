@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AdSkip for YouTube</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        width: 280px;
+        margin: 0;
+        font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        background: #ffffff;
+        color: #0f0f0f;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #212121;
+          color: #f1f1f1;
+        }
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+      }
+      header .logo {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        background: #c00;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-weight: 700;
+        font-size: 16px;
+      }
+      header h1 {
+        font-size: 15px;
+        margin: 0;
+        font-weight: 600;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+      }
+      .row + .row {
+        border-top: 1px solid rgba(128, 128, 128, 0.15);
+      }
+      .row .label {
+        font-size: 14px;
+      }
+      .status {
+        font-size: 12px;
+        opacity: 0.7;
+        margin-top: 2px;
+      }
+      .count {
+        font-size: 24px;
+        font-weight: 700;
+        color: #c00;
+      }
+      /* Toggle switch */
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 46px;
+        height: 26px;
+        flex: none;
+      }
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        inset: 0;
+        background: #ccc;
+        transition: 0.2s;
+        border-radius: 26px;
+      }
+      .slider::before {
+        content: "";
+        position: absolute;
+        height: 20px;
+        width: 20px;
+        left: 3px;
+        bottom: 3px;
+        background: #fff;
+        transition: 0.2s;
+        border-radius: 50%;
+      }
+      input:checked + .slider {
+        background: #c00;
+      }
+      input:checked + .slider::before {
+        transform: translateX(20px);
+      }
+      /* Channel allowlist block */
+      #channel-block {
+        padding: 14px 16px;
+        border-top: 1px solid rgba(128, 128, 128, 0.15);
+        display: none;
+      }
+      #channel-block .chan-label {
+        font-size: 12px;
+        opacity: 0.7;
+        margin-bottom: 8px;
+      }
+      #channel-block .chan-name {
+        font-weight: 600;
+      }
+      #allow-btn {
+        width: 100%;
+        margin-top: 10px;
+        padding: 9px 12px;
+        border: 1px solid rgba(128, 128, 128, 0.4);
+        border-radius: 8px;
+        background: transparent;
+        color: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      #allow-btn.allowlisted {
+        background: #c00;
+        border-color: #c00;
+        color: #fff;
+      }
+      footer {
+        padding: 12px 16px;
+        font-size: 11px;
+        opacity: 0.6;
+        border-top: 1px solid rgba(128, 128, 128, 0.25);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">▶</div>
+      <h1>AdSkip for YouTube</h1>
+    </header>
+
+    <div class="row">
+      <div>
+        <div class="label">Ad blocking</div>
+        <div class="status" id="status">Active</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="toggle" checked />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="row">
+      <div class="label">Ads blocked</div>
+      <div class="count" id="count">0</div>
+    </div>
+
+    <div id="channel-block">
+      <div class="chan-label">Current channel</div>
+      <div class="chan-name" id="chan-name">—</div>
+      <button id="allow-btn">Allow ads on this channel</button>
+    </div>
+
+    <footer id="footer">
+      Blocking ads on YouTube ·
+      <a href="#" id="settings-link" style="color: #3ea6ff">Settings</a>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

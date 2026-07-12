@@ -1,0 +1,98 @@
+/*
+ * Hide ad slots via CSS as a first line of defense — this kills them before
+ * the JS even runs, avoiding layout flash. content.js then removes the nodes.
+ */
+
+/*
+ * NOTE: we deliberately do NOT `display:none` the in-player `.video-ads`
+ * container here — hiding it just shows a black screen for the ad's full
+ * length. content.js instead SKIPS the ad video (seeks it to the end).
+ * Only non-video ad surfaces are hidden below.
+ */
+#masthead-ad,
+#player-ads,
+.ytp-ad-overlay-slot,
+.ytp-ad-overlay-container,
+.ytp-ad-image-overlay,
+ytd-display-ad-renderer,
+ytd-ad-slot-renderer,
+ytd-in-feed-ad-layout-renderer,
+ytd-banner-promo-renderer,
+ytd-statement-banner-renderer,
+ytd-promoted-sparkles-web-renderer,
+ytd-companion-slot-renderer,
+ytd-action-companion-ad-renderer,
+#offer-module,
+.ytd-player-legacy-desktop-watch-ads-renderer {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Ad cover overlay — shown over the player while an (unskippable) ad
+ * is running, so you see a wallpaper + status instead of a black box.
+ * content.js creates/removes the #yt-adblock-cover element.
+ * ------------------------------------------------------------------ */
+#yt-adblock-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 900; /* above the black video, below YouTube's top controls */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #fff;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  text-align: center;
+  overflow: hidden;
+  animation: yt-adblock-fade 0.25s ease;
+}
+
+@keyframes yt-adblock-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#yt-adblock-cover .yt-adblock-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+#yt-adblock-cover .yt-adblock-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #35d07f;
+  box-shadow: 0 0 0 0 rgba(53, 208, 127, 0.7);
+  animation: yt-adblock-pulse 1.4s infinite;
+}
+
+@keyframes yt-adblock-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(53, 208, 127, 0.6); }
+  70% { box-shadow: 0 0 0 10px rgba(53, 208, 127, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(53, 208, 127, 0); }
+}
+
+#yt-adblock-cover .yt-adblock-title {
+  font-size: 22px;
+  font-weight: 700;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+#yt-adblock-cover .yt-adblock-sub {
+  font-size: 13px;
+  opacity: 0.9;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Small players (theater exit / miniplayer) shrink the text. */
+.ytp-small-mode #yt-adblock-cover .yt-adblock-title { font-size: 15px; }
+.ytp-small-mode #yt-adblock-cover .yt-adblock-badge { font-size: 11px; }
